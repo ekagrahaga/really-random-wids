@@ -49,8 +49,15 @@ def build_ngram_table(books_dir, n):
     # TODO: read the books in books_dir, clean_text on each one, then slide a window across the text of each book and record
     # the counts of n-grams in each one. Return a dictionary mapping n-gram strings to their counts. Since spaces are already
     # being removed in clean_text, you don't have to worry about them separately. But don't cross book boundaries.
-    
-    raise NotImplementedError
+    counts={}    
+    for path in books_dir.iterdir():
+        if path.is_file():
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+            cleaned = clean_text(raw)
+            for i in range(len(cleaned)-n+1):
+                gram = cleaned[i:i+n]
+                counts[gram] = counts.get(gram, 0) + 1
+    return counts
 
 def show_top(table, k=20):
     # Prints the most common n-grams, you can use this to test build_ngram_table.
@@ -60,7 +67,8 @@ def show_top(table, k=20):
     for gram, count in pairs[:k]:
         print(f"{gram!r:8} {count:>9}  {count / total:.4%}")
 
-
+bi = build_ngram_table(books_dir,2)
+show_top(bi, 20)
 
 # 1.2 -- scoring
 
